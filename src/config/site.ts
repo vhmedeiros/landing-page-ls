@@ -11,6 +11,7 @@
 export const secoes = [
   { id: "hero", titulo: "Topo da página", ancora: "inicio" },
   { id: "diferenciais", titulo: "Diferenciais", ancora: "diferenciais" },
+  { id: "quem-somos", titulo: "Quem somos e nossa identidade", ancora: "quem-somos" },
   { id: "servicos", titulo: "Serviços", ancora: "servicos" },
   { id: "como-funciona", titulo: "Como funciona", ancora: "como-funciona" },
   { id: "depoimentos", titulo: "Depoimentos", ancora: "depoimentos" },
@@ -59,7 +60,7 @@ export const site = {
    * Razão social do MEI. CNPJ 40.472.175/0001-16.
    * Quando houver abertura de empresa, atualizar para a razão social completa.
    */
-  legalName: "Lincoln Sergio Alves Araujo Flor",
+  legalName: "",
   cnpj: "40.472.175/0001-16",
   tagline: "Precisou de placa? A gente facilita!",
 
@@ -170,14 +171,34 @@ export const site = {
   // ---------- Conteúdo da página ----------
   hero: {
     badge: "Atendimento em todo o Distrito Federal",
-    title: "Placa Mercosul e emplacamento em Brasília em até 10 minutos",
-    subtitle:
-      "Cuidamos da placa, da vistoria e dos débitos de qualquer veículo em todo o DF. Chame no WhatsApp e diga o que precisa.",
+    title: "Emplacamento Veicular Especializado",
+    subtitle: "Serviço realizado por empresa especializada.",
     cta: "Falar no WhatsApp",
-    image: "/brand/hero-carro.jpg",
-    imageAlt: "Carro com placa padrão Mercosul instalada",
-    imagePosition: "47% 62%",
+    // Arte 3:2 (1536×1024) com texto: aparece inteira, sem corte.
+    image: "/brand/parcelamento.jpg",
+    imageAlt: "Parcelamos seus débitos veiculares em até 12x no cartão: IPVA, licenciamento e multas",
   },
+
+  // Textos enviados pelo cliente.
+  about: {
+    title: "Quem Somos",
+    paragraphs: [
+      "A LS Assessoria Veicular é uma empresa privada que atua no segmento de assessoria veicular, oferecendo soluções e serviços relacionados a veículos e placas no padrão Mercosul.",
+      "Nosso compromisso é proporcionar aos clientes um atendimento de qualidade, com transparência, agilidade e praticidade, sempre buscando oferecer uma experiência segura e profissional.",
+    ],
+  },
+  identity: {
+    title: "Nossa Identidade",
+    paragraphs: [
+      "A LS Assessoria Veicular é uma empresa particular e independente. Não somos órgão público, não somos o DETRAN e não representamos qualquer órgão governamental.",
+      "Nossas atividades são desenvolvidas de forma privada e comercial, com prestação de serviços diretamente aos nossos clientes.",
+      "Nosso objetivo é oferecer soluções especializadas, com responsabilidade, clareza e compromisso com a satisfação de cada cliente.",
+    ],
+  },
+
+  // Aviso fixo no rodapé (pedido do cliente).
+  disclaimer:
+    "A LS Assessoria Veicular é uma empresa privada e independente. Não somos órgão público, não somos o DETRAN e não representamos órgãos governamentais. Nossos serviços são prestados de forma privada e comercial.",
 
   highlights: [
     {

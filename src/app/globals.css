@@ -200,7 +200,7 @@ svg {
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 64px;
   align-items: center;
 }
@@ -271,7 +271,7 @@ svg {
   color: var(--blue);
 }
 
-/* foto + prévia da conversa (a prévia fica no alto para nunca cobrir a placa) */
+/* arte do topo */
 .hero-media {
   position: relative;
   display: flex;
@@ -294,10 +294,10 @@ svg {
 .hero-art {
   position: relative;
   z-index: 1;
-  aspect-ratio: 1 / 1.08;
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius-l);
   overflow: hidden;
-  background: var(--blue-deep);
+  background: #fff;
   box-shadow: var(--shadow-l);
 }
 .hero-media > .pendente {
@@ -307,66 +307,6 @@ svg {
 .tiles {
   width: 100%;
   height: 100%;
-}
-.chat {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 16px;
-  margin: 0;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-radius: var(--radius-m);
-  box-shadow: 0 18px 40px -14px rgba(10, 33, 73, 0.55);
-  overflow: hidden;
-}
-.chat figcaption {
-  font-size: 0.82rem;
-  color: var(--muted);
-  padding: 10px 16px 0;
-}
-.chat-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px 12px;
-  border-bottom: 1px solid var(--line);
-}
-.chat-head strong {
-  display: block;
-  font-size: 0.95rem;
-  line-height: 1.2;
-}
-.chat-head small {
-  color: var(--wa);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.chat-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--blue-deep);
-  color: #fff;
-  font-weight: 800;
-}
-.chat-body {
-  background: #ece5dd;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: flex-end;
-}
-.bubble {
-  background: #d9fdd3;
-  color: #111b21;
-  padding: 9px 12px;
-  border-radius: 12px 3px 12px 12px;
-  max-width: 88%;
-  font-size: 0.95rem;
-  line-height: 1.4;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- diferenciais ---------- */
@@ -860,6 +800,35 @@ svg {
   margin-top: 32px;
 }
 
+/* quem somos + nossa identidade */
+.about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.about-card .card-icon {
+  margin-bottom: 18px;
+}
+.about-card .eyebrow {
+  margin-bottom: 8px;
+}
+.about-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.about-card p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+.about-card p:not(.eyebrow) + p {
+  margin-top: 12px;
+}
+
 /* rodapé */
 .footer {
   background: var(--blue-night);
@@ -884,6 +853,14 @@ svg {
 }
 .footer-right {
   text-align: right;
+}
+.footer-disclaimer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  max-width: 90ch;
 }
 .footer-right .pendente-block {
   margin-left: auto;
@@ -1013,30 +990,6 @@ svg {
     transform: none;
   }
 }
-@keyframes chat-in {
-  from {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes bubble-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
 .anim-ready .hero-badge,
 .anim-ready .hero h1,
 .anim-ready .hero-sub,
@@ -1064,13 +1017,6 @@ svg {
 }
 .anim-ready .hero-media::before {
   animation: gold-in 1s var(--ease) 0.35s both;
-}
-.anim-ready .chat {
-  animation: chat-in 0.6s var(--ease) 0.75s both;
-}
-.anim-ready .bubble {
-  transform-origin: 100% 0;
-  animation: bubble-in 0.5s var(--ease) 1.2s both;
 }
 
 /* 3) Toques de vida: ícones dos diferenciais e botão flutuante */
@@ -1108,16 +1054,14 @@ svg {
   .hero-media {
     max-width: 560px;
   }
-  .hero-art {
-    aspect-ratio: 4 / 3;
-  }
   .highlights-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .steps {
     grid-template-columns: 1fr;
   }
-  .location {
+  .location,
+  .about {
     grid-template-columns: 1fr;
   }
   .section {
@@ -1154,16 +1098,9 @@ svg {
   .final .btn-wa {
     width: 100%;
   }
-  .hero-art {
-    aspect-ratio: 1 / 1;
-  }
   .hero-media::before {
     left: -10px;
     bottom: -10px;
-  }
-  /* no celular a prévia da conversa apertaria a foto: some só aqui */
-  .chat {
-    display: none;
   }
   .highlights {
     padding-block: 40px;
@@ -1228,28 +1165,6 @@ svg {
   }
   .footer-right .pendente-block {
     margin-left: 0;
-  }
-}
-
-/* desktop estreito: a coluna da foto encolhe e a prévia do WhatsApp fica
-   compacta para não chegar perto da placa */
-@media (min-width: 961px) and (max-width: 1199px) {
-  .chat {
-    top: 12px;
-    left: 12px;
-    right: 12px;
-  }
-  .chat figcaption {
-    display: none;
-  }
-  .chat-head {
-    padding: 8px 12px;
-  }
-  .chat-body {
-    padding: 10px 12px;
-  }
-  .bubble {
-    font-size: 0.9rem;
   }
 }
 

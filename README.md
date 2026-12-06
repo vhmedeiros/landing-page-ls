@@ -12,7 +12,7 @@ Página única, gerada como **HTML estático** (o Google lê tudo na hora, sem d
 |---|---|
 | Textos, WhatsApp, endereço, horário, serviços, FAQ, SEO | `src/config/site.ts` |
 | Cores da marca | topo de `src/app/globals.css` (`:root`) |
-| Logos e foto do hero | `public/brand/` (`logo-horizontal.png`, `logo-quadrado.jpg`, `hero-carro.jpg`) |
+| Logos e arte do topo | `public/brand/` (`logo-horizontal.png`, `logo-quadrado.jpg`, `parcelamento.jpg`) |
 | Ícones da aba | `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico` |
 | Imagem de compartilhamento (WhatsApp, redes) | `src/app/opengraph-image.jpg` e `twitter-image.jpg` (+ `.alt.txt`) |
 | SEO técnico | `src/app/layout.tsx`, `src/components/JsonLd.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts` |
