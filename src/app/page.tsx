@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, Clock, MapPin, MessageCircle, Navigation, Phone, Plus } from "lucide-react";
+import { ArrowRight, BadgeCheck, Building2, Clock, MapPin, MessageCircle, Navigation, Phone, Plus, ShieldCheck } from "lucide-react";
 import { site, whatsappLink } from "@/config/site";
 import { SHOW_PENDING } from "@/lib/flags";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -103,24 +103,9 @@ export default function Home() {
                   alt={site.hero.imageAlt}
                   fill
                   priority
-                  sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) 560px, 480px"
-                  style={{ objectFit: "cover", objectPosition: site.hero.imagePosition }}
+                  sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) 560px, 560px"
+                  style={{ objectFit: "contain" }}
                 />
-                <figure className="chat" aria-label="Prévia da mensagem que abre no WhatsApp">
-                  <figcaption>Ao tocar no botão, a conversa abre assim:</figcaption>
-                  <div className="chat-head">
-                    <span className="chat-avatar" aria-hidden>
-                      {site.name.charAt(0)}
-                    </span>
-                    <span>
-                      <strong>{site.name}</strong>
-                      <small>WhatsApp</small>
-                    </span>
-                  </div>
-                  <div className="chat-body">
-                    <p className="bubble">{site.whatsapp.defaultMessage}</p>
-                  </div>
-                </figure>
               </div>
               <Pendente id={pend.heroImage} block />
             </div>
@@ -143,6 +128,31 @@ export default function Home() {
               ))}
             </div>
             <Pendentes ids={pend.highlights} />
+          </div>
+        </section>
+
+        {/* ---------------- QUEM SOMOS + NOSSA IDENTIDADE ---------------- */}
+        <section className="section section-tint" id="quem-somos" aria-label="Sobre a LS Assessoria Veicular">
+          <div className="wrap">
+            <div className="about">
+              {[
+                { id: "quem-somos-titulo", eyebrow: "Sobre nós", block: site.about, icon: Building2 },
+                { id: "nossa-identidade", eyebrow: "Transparência", block: site.identity, icon: ShieldCheck },
+              ].map(({ id, eyebrow, block, icon: BlockIcon }, i) => (
+                <article key={id} className="card about-card" data-reveal="up" style={delay(i * 120)}>
+                  <span className="card-icon">
+                    <BlockIcon aria-hidden size={22} />
+                  </span>
+                  <p className="eyebrow">{eyebrow}</p>
+                  <h2 id={id} className="about-title">
+                    {block.title}
+                  </h2>
+                  {block.paragraphs.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -334,7 +344,7 @@ export default function Home() {
           </div>
           <div className="footer-right">
             <p>
-              {site.legalName} · CNPJ {site.cnpj}
+              {site.legalName && `${site.legalName} · `}CNPJ {site.cnpj}
             </p>
             <Pendente id={pend.legalName} block />
             {(site.email || instagram) && (
@@ -354,6 +364,9 @@ export default function Home() {
               <a href="/politica-de-privacidade">Política de privacidade</a> · © {year}
             </p>
           </div>
+        </div>
+        <div className="wrap">
+          <p className="footer-disclaimer">{site.disclaimer}</p>
         </div>
       </footer>
 
